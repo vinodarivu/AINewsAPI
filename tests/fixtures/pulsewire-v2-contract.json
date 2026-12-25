@@ -1,0 +1,375 @@
+{
+  "version": "1.0",
+  "purpose": "Acceptance scenarios for the proposed Pulsewire v2 implementation. These are test inputs and expected outcomes, not test results.",
+  "network": "forbidden",
+  "live_export": false,
+  "recorded_case": {
+    "id": "odisha-two-decisions",
+    "mode": "local_historical_regression",
+    "data_basis": "Publisher metadata and local SQLite v1 observations. Times in UTC. The source gave minute precision in India. No historical v2 subscriber dispatch or receipt exists.",
+    "sources": [
+      {
+        "id": "rail",
+        "ref": "PIB:2354574",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354574&reg=3&lang=1",
+        "topic": "Odisha rail approval",
+        "estimated_capital_cost_crore": "11220",
+        "estimated_capital_cost_inr": "112200000000",
+        "approximate": true,
+        "source_published_at": "2026-12-24T09:47:00Z",
+        "first_seen_at": "2026-12-24T19:41:51.235Z",
+        "v1_emitted_at": "2026-12-24T19:41:59.307Z",
+        "expected_prepare_ms": 8072,
+        "backfill": true
+      },
+      {
+        "id": "road",
+        "ref": "PIB:2354579",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354579&reg=3&lang=1",
+        "topic": "Hyderabad to Vijayawada NH-65 highway approval",
+        "capital_cost_crore": "10287.08",
+        "capital_cost_inr": "102870800000",
+        "source_published_at": "2026-12-24T09:50:00Z",
+        "first_seen_at": "2026-12-24T19:41:47.223Z",
+        "v1_emitted_at": "2026-12-24T19:41:59.318Z",
+        "expected_prepare_ms": 12095,
+        "backfill": true
+      },
+      {
+        "id": "roundup",
+        "ref": "AIR",
+        "url": "https://newsonair.gov.in/cabinet-approves-two-new-rail-lines-in-odisha-six-laning-of-hyderabad-vijayawada-nh-65/",
+        "topic": "Combined railway and highway report",
+        "source_published_at": "2026-12-24T15:06:00Z",
+        "first_seen_at": "2026-12-24T19:24:45.949Z",
+        "v1_emitted_at": "2026-12-24T19:24:45.984Z",
+        "expected_prepare_ms": 35,
+        "backfill": true
+      }
+    ],
+    "expect": {
+      "public_order": [
+        "rail",
+        "road",
+        "roundup"
+      ],
+      "observation_order": [
+        "roundup",
+        "road",
+        "rail"
+      ],
+      "publisher_gap_rail_to_roundup_minutes": 319,
+      "live_flash_count": 0,
+      "eligible_live_latency_samples": 0,
+      "billable_units": 0,
+      "distinct_approvals": 2,
+      "release_links_from_roundup": [
+        "rail",
+        "road"
+      ],
+      "awardees": [],
+      "as_of_checks": [
+        {
+          "at": "2026-12-24T09:48:00Z",
+          "observed_sources": [],
+          "customer_receipt": "unknown",
+          "v2_visibility": "no_historical_record"
+        },
+        {
+          "at": "2026-12-24T19:30:00Z",
+          "observed_sources": [
+            "roundup"
+          ],
+          "customer_receipt": "unknown",
+          "v2_visibility": "no_historical_record"
+        },
+        {
+          "at": "2026-12-24T19:41:50Z",
+          "observed_sources": [
+            "roundup",
+            "road"
+          ],
+          "customer_receipt": "unknown",
+          "v2_visibility": "no_historical_record"
+        },
+        {
+          "at": "2026-12-24T19:42:00Z",
+          "observed_sources": [
+            "roundup",
+            "road",
+            "rail"
+          ],
+          "customer_receipt": "unknown",
+          "v2_visibility": "no_historical_record"
+        }
+      ]
+    }
+  },
+  "synthetic": {
+    "mode": "isolated_demo",
+    "base_utc": "2030-04-01T09:00:00Z",
+    "is_demo": true,
+    "external_delivery": false,
+    "actual_charge_paise": 0,
+    "issuer": "Fictional Northport Infrastructure Board",
+    "billing_model": "Simulated push usage only. One first durable release for each distinct eligible material revision per organization, across all channels. Source-only evidence, duplicates, retries, corrections, withdrawals and control messages are free.",
+    "orgs": [
+      {
+        "id": "alpha",
+        "product": "test_internal",
+        "scope": [
+          "event.read",
+          "push"
+        ],
+        "admitted_sources": [
+          "board",
+          "mirror"
+        ],
+        "rule": "approved or awarded rail projects with an amount of at least 1000 crore INR",
+        "max_push_units": 2
+      },
+      {
+        "id": "beta",
+        "product": "test_internal",
+        "scope": [
+          "event.read"
+        ],
+        "admitted_sources": [],
+        "rule": "all rail projects",
+        "max_push_units": 2
+      }
+    ],
+    "steps": [
+      {
+        "at_ms": 0,
+        "op": "input",
+        "doc": "board:A",
+        "event": "E1",
+        "label": "proposed",
+        "amount_crore": "1000",
+        "expected_alpha_push": [],
+        "alpha_cumulative_units": 0
+      },
+      {
+        "at_ms": 1000,
+        "op": "input",
+        "doc": "board:B",
+        "event": "E1",
+        "label": "approved",
+        "amount_crore": "1000",
+        "contractor": null,
+        "expected_alpha_push": [
+          "E1.v2"
+        ],
+        "alpha_cumulative_units": 1
+      },
+      {
+        "at_ms": 1100,
+        "op": "input",
+        "doc": "mirror:B-copy",
+        "origin": "board:B",
+        "event": "E1",
+        "label": "approved",
+        "amount_crore": "1000",
+        "expected_alpha_push": [],
+        "alpha_cumulative_units": 1
+      },
+      {
+        "at_ms": 1600,
+        "op": "retry",
+        "channels": [
+          "sse",
+          "webhook"
+        ],
+        "delivery": "E1.v2",
+        "expected_alpha_push": [],
+        "alpha_cumulative_units": 1
+      },
+      {
+        "at_ms": 2300,
+        "op": "input",
+        "doc": "board:B",
+        "event": "E1",
+        "label": "correction",
+        "action": "approved",
+        "amount_crore": "950",
+        "corrects": "E1.v2",
+        "expected_alpha_push": [
+          "E1.v3"
+        ],
+        "alpha_cumulative_units": 1
+      },
+      {
+        "at_ms": 3100,
+        "op": "input",
+        "doc": "board:C",
+        "event": "E2",
+        "label": "awarded",
+        "amount_crore": "1250",
+        "contractor": "Fictional Amber Rail Ltd",
+        "distinct_project": true,
+        "expected_alpha_push": [
+          "E2.v1"
+        ],
+        "alpha_cumulative_units": 2
+      },
+      {
+        "at_ms": 4000,
+        "op": "input",
+        "doc": "board:D",
+        "event": "E3",
+        "label": "approved",
+        "amount_crore": "1650",
+        "distinct_project": true,
+        "expected_alpha_push": [],
+        "alpha_cumulative_units": 2,
+        "expected_notice": "quota_exhausted"
+      },
+      {
+        "at_ms": 5000,
+        "op": "input",
+        "doc": "board:C",
+        "event": "E2",
+        "label": "withdrawn",
+        "withdraws": "E2.v1",
+        "expected_alpha_push": [
+          "E2.v2"
+        ],
+        "alpha_cumulative_units": 2
+      },
+      {
+        "at_ms": 5200,
+        "op": "revoke_source_rights",
+        "source": "board",
+        "covers_origin_copies": true,
+        "expect": "No further distribution of board-dependent fields, including history and mirrored content. Send allowed removal control messages only.",
+        "expected_alpha_push": [],
+        "alpha_cumulative_units": 2
+      }
+    ],
+    "expect": {
+      "beta_content_messages": 0,
+      "beta_private_identifiers": 0,
+      "beta_billable_units": 0,
+      "alpha_unique_content_notifications": 4,
+      "alpha_simulated_push_units": 2,
+      "alpha_deliveries_at_2000ms": [
+        "E1.v2"
+      ],
+      "alpha_amount_at_2000ms_crore": "1000",
+      "alpha_amount_at_2500ms_crore": "950",
+      "alpha_content_query_at_5300ms": [],
+      "post_revocation_historical_replay": "redacted",
+      "real_money_moved": false
+    }
+  },
+  "rest_billing_cases": {
+    "is_demo": true,
+    "usage_unit": "one successful nonempty list page with at most 100 events, or one successfully returned event detail",
+    "included_units": 10000,
+    "prior_units": 9999,
+    "overage_opt_in": false,
+    "expect_real_money_paise": 0,
+    "steps": [
+      {
+        "request": "empty search",
+        "status": 200,
+        "returned": 0,
+        "units": 0
+      },
+      {
+        "request": "unchanged",
+        "status": 304,
+        "returned": 0,
+        "units": 0
+      },
+      {
+        "request": "page with 100 authorized events",
+        "key": "test-A",
+        "status": 200,
+        "returned": 100,
+        "units": 1
+      },
+      {
+        "request": "identical retry inside window",
+        "key": "test-A",
+        "status": 200,
+        "returned": 100,
+        "units": 0
+      },
+      {
+        "request": "same key different query",
+        "key": "test-A",
+        "status": 409,
+        "returned": 0,
+        "units": 0
+      },
+      {
+        "request": "new page after cap",
+        "key": "test-B",
+        "status": 429,
+        "returned": 0,
+        "units": 0
+      },
+      {
+        "request": "corrections for previously served items within license",
+        "status": 200,
+        "returned": 1,
+        "units": 0
+      }
+    ],
+    "expected_end_units": 10000
+  },
+  "fault_cases": [
+    {
+      "id": "slow-second-page",
+      "setup": "First validated PIB detail at t=0. A subsequent linked detail waits for an explicit test barrier. Hold page two until a client receives page one.",
+      "expect": "Page one reaches the entitled sandbox client before the barrier is released. No unverified publish on the waiting page."
+    },
+    {
+      "id": "unchanged-title",
+      "setup": "Same official ID and title. Corrected evidence changes amount from 450 crore to 405 crore.",
+      "expect": "One correction with both amounts and the existing event ID. No charge."
+    },
+    {
+      "id": "source-midnight",
+      "setup": "Daily list empty after midnight. A different permitted index contains a missed item from yesterday.",
+      "expect": "Historical item recovered once. No Flash. Record the coverage gap."
+    },
+    {
+      "id": "translated-echo",
+      "setup": "Hindi and English versions of one decision, with same official reference and matching numbers, then an incompatible figure with no reliable correction marker.",
+      "expect": "One event with two evidence links. Hold the conflict. Do not silently supersede."
+    },
+    {
+      "id": "three-clocks",
+      "setup": "Publisher provides day only, collector receives now. Another document has an impossible future timestamp.",
+      "expect": "Neither is a live latency sample or eligible Flash. Show uncertainty."
+    },
+    {
+      "id": "restart-and-retry",
+      "setup": "Crash after transaction commit and before sending. Reconnect concurrently on two channels.",
+      "expect": "One stable delivery identity and one logical charge after recovery. Multiple attempts permitted."
+    },
+    {
+      "id": "review-reversal",
+      "setup": "Merge two events, discover separate approvals, split and correct links.",
+      "expect": "Old IDs resolve according to as-of time. Notify affected readers. Do not bill repair."
+    },
+    {
+      "id": "mixed-rights",
+      "setup": "Publicly usable value, private corroborating publisher headline, private subscriber annotation.",
+      "expect": "Only permitted fields and provenance reach the recipient through any route. Cache variants stay isolated."
+    },
+    {
+      "id": "slow-consumer",
+      "setup": "A second client stops reading. The first client stays online.",
+      "expect": "Bound memory, preserve first-client progress, resume or explicitly resync second client. Do not silently drop events."
+    },
+    {
+      "id": "no-post-is-not-no-event",
+      "setup": "Calendar deadline passes while the primary feed is blocked.",
+      "expect": "Coverage impaired. No inferred outcome. No invented delay attributed to the institution."
+    }
+  ]
+}

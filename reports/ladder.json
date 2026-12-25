@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-24T20:46:36.544851Z",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "method": "8 concurrent local worker threads. Each org receives one distinct matching rule per round. Three rounds per size. Stop on any error, p95 over one second or 200 tenants.",
+  "rows": [
+    {
+      "orgs": 10,
+      "cycles": 30,
+      "perSecond": 54.87,
+      "p95_ms": 179.43,
+      "max_ms": 183.69,
+      "errors": 0,
+      "sqlite_bytes": 3827296
+    },
+    {
+      "orgs": 50,
+      "cycles": 150,
+      "perSecond": 67.4,
+      "p95_ms": 533.43,
+      "max_ms": 898.52,
+      "errors": 0,
+      "sqlite_bytes": 6021656
+    },
+    {
+      "orgs": 100,
+      "cycles": 300,
+      "perSecond": 88.89,
+      "p95_ms": 667.88,
+      "max_ms": 1290.62,
+      "errors": 0,
+      "sqlite_bytes": 8335896
+    },
+    {
+      "orgs": 200,
+      "cycles": 600,
+      "perSecond": 120.65,
+      "p95_ms": 174.54,
+      "max_ms": 1724.59,
+      "errors": 0,
+      "sqlite_bytes": 12964376
+    }
+  ]
+}

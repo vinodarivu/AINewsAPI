@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-25T04:30:42.104697+00:00",
+  "is_demo": true,
+  "idle_and_fast_same_delivery": true,
+  "resume_revisions": [
+    2,
+    3
+  ],
+  "after_revocation": "removal",
+  "rotated_key_http": 401,
+  "logical_push": 1
+}

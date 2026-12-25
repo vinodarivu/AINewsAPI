@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "defaults": {
+    "method": "RSS/Atom",
+    "language": "en",
+    "interval": 300,
+    "parser": 1,
+    "reviewed": "2026-12-24",
+    "access": "Publisher syndication for personal reading",
+    "retention": "Headline, source link and audit metadata only",
+    "reuse": "Local only \u00e2\u20ac\u00a2 no external redistribution or image reuse",
+    "enabled": true
+  },
+  "publishers": {
+    "RBI": [
+      "Reserve Bank of India",
+      "IN",
+      "Asia/Kolkata",
+      "https://www.rbi.org.in/Scripts/rss.aspx",
+      "Banking"
+    ],
+    "SEBI": [
+      "Securities and Exchange Board of India",
+      "IN",
+      "Asia/Kolkata",
+      "https://www.sebi.gov.in/rss.html",
+      "Equities"
+    ],
+    "PIB": [
+      "Press Information Bureau",
+      "IN",
+      "Asia/Kolkata",
+      "https://www.pib.gov.in/ViewRss.aspx?lang=1&reg=1",
+      "Policy"
+    ],
+    "FED": [
+      "Federal Reserve",
+      "US",
+      "America/New_York",
+      "https://www.federalreserve.gov/feeds/feeds.htm",
+      "Banking"
+    ],
+    "ECB": [
+      "European Central Bank",
+      "EU",
+      "Europe/Berlin",
+      "https://www.ecb.europa.eu/home/html/rss.en.html",
+      "Banking"
+    ],
+    "BOC": [
+      "Bank of Canada",
+      "CA",
+      "America/Toronto",
+      "https://www.bankofcanada.ca/rss-feeds/",
+      "Banking"
+    ],
+    "RBA": [
+      "Reserve Bank of Australia",
+      "AU",
+      "Australia/Sydney",
+      "https://www.rba.gov.au/updates/rss-feeds.html",
+      "Banking"
+    ],
+    "BLS": [
+      "Bureau of Labor Statistics",
+      "US",
+      "America/New_York",
+      "https://www.bls.gov/feed/",
+      "Economy"
+    ],
+    "UKPM": [
+      "UK Prime Minister's Office",
+      "GB",
+      "Europe/London",
+      "https://www.gov.uk/search/news-and-communications?roles=prime-minister",
+      "Policy"
+    ],
+    "WH": [
+      "The White House",
+      "US",
+      "America/New_York",
+      "https://www.whitehouse.gov/presidential-actions/",
+      "Policy"
+    ],
+    "EIA": [
+      "U.S. Energy Information Administration",
+      "US",
+      "America/New_York",
+      "https://www.eia.gov/tools/rssfeeds/",
+      "Energy"
+    ],
+    "ESTAT": [
+      "Eurostat",
+      "EU",
+      "Europe/Luxembourg",
+      "https://ec.europa.eu/eurostat/en/web/rss/",
+      "Economy"
+    ],
+    "AIR": [
+      "Akashvani News",
+      "IN",
+      "Asia/Kolkata",
+      "https://newsonair.gov.in/category/business/",
+      "Economy"
+    ]
+  },
+  "feeds": {
+    "rbi": [
+      "RBI",
+      "Press releases",
+      "https://rbi.org.in/pressreleases_rss.xml",
+      120
+    ],
+    "sebi": [
+      "SEBI",
+      "Market regulation",
+      "https://www.sebi.gov.in/sebirss.xml",
+      180
+    ],
+    "pib": [
+      "PIB",
+      "Ministry releases",
+      "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
+      60
+    ],
+    "pib-ccea": [
+      "PIB",
+      "Economic Affairs Committee decisions",
+      "https://www.pib.gov.in/PMContents/PMContents.aspx?menuid=7&reg=3&lang=1",
+      90
+    ],
+    "pib-cabinet": [
+      "PIB",
+      "Union Cabinet decisions",
+      "https://www.pib.gov.in/PMContents/PMContents.aspx?menuid=6&reg=3&lang=1",
+      90
+    ],
+    "fed": [
+      "FED",
+      "Press releases",
+      "https://www.federalreserve.gov/feeds/press_all.xml",
+      180
+    ],
+    "ecb": [
+      "ECB",
+      "Press and speeches",
+      "https://www.ecb.europa.eu/rss/press.html",
+      300
+    ],
+    "rbi-notices": [
+      "RBI",
+      "Notifications",
+      "https://rbi.org.in/notifications_rss.xml",
+      600
+    ],
+    "rbi-speeches": [
+      "RBI",
+      "Speeches",
+      "https://rbi.org.in/speeches_rss.xml",
+      600
+    ],
+    "fed-speeches": [
+      "FED",
+      "Speeches",
+      "https://www.federalreserve.gov/feeds/speeches.xml",
+      600
+    ],
+    "boc": [
+      "BOC",
+      "Press releases",
+      "https://www.bankofcanada.ca/content_type/press-releases/feed/",
+      600
+    ],
+    "rba": [
+      "RBA",
+      "Media releases",
+      "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+      600
+    ],
+    "bls": [
+      "BLS",
+      "Consumer prices",
+      "https://www.bls.gov/feed/cpi.rss",
+      900
+    ],
+    "ukpm": [
+      "UKPM",
+      "Prime Minister",
+      "https://www.gov.uk/search/news-and-communications.atom?roles%5B%5D=prime-minister",
+      300
+    ],
+    "wh-actions": [
+      "WH",
+      "Presidential actions",
+      "https://www.whitehouse.gov/presidential-actions/",
+      600
+    ],
+    "wh-briefings": [
+      "WH",
+      "Briefings and statements",
+      "https://www.whitehouse.gov/briefings-statements/",
+      600
+    ],
+    "eia": [
+      "EIA",
+      "Today in Energy",
+      "https://www.eia.gov/rss/todayinenergy.xml",
+      900
+    ],
+    "eia-releases": [
+      "EIA",
+      "Energy releases",
+      "https://www.eia.gov/rss/press_rss.xml",
+      1800
+    ],
+    "eurostat": [
+      "ESTAT",
+      "Economic releases",
+      "https://ec.europa.eu/eurostat/en/search?_estatsearchportlet_WAR_estatsearchportlet_collection=CAT_PREREL&p_p_id=estatsearchportlet_WAR_estatsearchportlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=atom&p_p_state=maximized",
+      900
+    ],
+    "air-business": [
+      "AIR",
+      "Business",
+      "https://newsonair.gov.in/category/business/",
+      180
+    ],
+    "air-national": [
+      "AIR",
+      "National",
+      "https://newsonair.gov.in/category/national/",
+      180
+    ],
+    "air-international": [
+      "AIR",
+      "International",
+      "https://newsonair.gov.in/category/international/",
+      600
+    ]
+  },
+  "unavailable": {
+    "X": [
+      "https://docs.x.com/x-api/getting-started/pricing",
+      "Unavailable under current access \u00c2\u00b7 metered reads"
+    ],
+    "Instagram": [
+      "https://developers.facebook.com/docs/instagram-platform/",
+      "Unavailable under current access \u00c2\u00b7 no authorized account"
+    ],
+    "NSE": [
+      "https://www.nseindia.com/",
+      "Corporate data licensing review required"
+    ],
+    "BSE": [
+      "https://www.bseindia.com/",
+      "Exchange permissions not established"
+    ],
+    "SEC": [
+      "https://www.sec.gov/about/rss-feeds",
+      "Automated access contact and scope required"
+    ],
+    "YouTube": [
+      "https://developers.google.com/youtube/data/guides/push_notifications",
+      "No public callback configured"
+    ],
+    "PM India": [
+      "https://www.pmindia.gov.in/en/news-updates/",
+      "Office updates via PIB when available. Direct feed not established."
+    ]
+  },
+  "sectors": {
+    "Banking": "bank|lending|deposit|credit|liquidity|repo|loan",
+    "NBFC": "nbfc|non.bank",
+    "Insurance": "insuran",
+    "Fintech": "fintech|payment|upi|digital currency",
+    "Technology": "technology|software|semiconductor|chip|artificial intelligence",
+    "Healthcare": "pharma|health|drug|hospital",
+    "Energy": "energy|oil|gas|petroleum|crude|electric|power|utilities|electricity",
+    "Metals": "metal|gold|silver|copper|steel|mining",
+    "Automotive": "vehicle|automotive|automobile",
+    "Consumer": "consumer|retail|fmcg",
+    "Agriculture": "farm|agri|wheat|food|cotton",
+    "Telecom": "telecom|5g",
+    "Defence": "defen[sc]e|military",
+    "Transport": "shipping|railway|rail lines?|highway|aviation|logistics|airline",
+    "Infrastructure": "real estate|housing|construction|infrastructure|rail(?:way)? lines?|highway|[0-9]+-laning|six-laning",
+    "Manufacturing": "manufactur|industrial",
+    "Equities": "equity|equities|fund|stock|listing|dividend|ipo|market intermediary",
+    "Rates": "monetary policy|interest rate|policy rate|repo rate|basis points|basis point",
+    "Bonds": "bond|yield|treasury|auction|debt|g.sec|debenture|government securities",
+    "FX": "forex|foreign exchange|currency|rupee|dollar|exchange rate",
+    "Economy": "inflation|consumer price|gross domestic|gdp|econom|employment|budget|growth|trade|tariff|tax",
+    "Policy": "minister|president|government(?! securities)|regulation|guideline|direction|circular|notification|order|sanction|pm modi|prime minister|cabinet"
+  },
+  "symbols": {
+    "HDFCBANK": "HDFC Bank",
+    "ICICIBANK": "ICICI Bank",
+    "SBIN": "State Bank of India",
+    "RELIANCE": "Reliance Industries",
+    "TCS": "Tata Consultancy Services",
+    "INFY": "Infosys",
+    "AXISBANK": "Axis Bank"
+  },
+  "officials": [
+    {
+      "office": "Reserve Bank of India",
+      "country": "IN",
+      "proof": "https://www.rbi.org.in/Scripts/rss.aspx",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "Securities and Exchange Board of India",
+      "country": "IN",
+      "proof": "https://www.sebi.gov.in/rss.html",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "Press Information Bureau",
+      "country": "IN",
+      "proof": "https://www.pib.gov.in/ViewRss.aspx?lang=1&reg=1",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "Federal Reserve",
+      "country": "US",
+      "proof": "https://www.federalreserve.gov/feeds/feeds.htm",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "European Central Bank",
+      "country": "EU",
+      "proof": "https://www.ecb.europa.eu/home/html/rss.en.html",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "Bank of Canada",
+      "country": "CA",
+      "proof": "https://www.bankofcanada.ca/rss-feeds/",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "Reserve Bank of Australia",
+      "country": "AU",
+      "proof": "https://www.rba.gov.au/updates/rss-feeds.html",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "Bureau of Labor Statistics",
+      "country": "US",
+      "proof": "https://www.bls.gov/feed/",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "UK Prime Minister's Office",
+      "country": "GB",
+      "proof": "https://www.gov.uk/search/news-and-communications?roles=prime-minister",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "The White House",
+      "country": "US",
+      "proof": "https://www.whitehouse.gov/presidential-actions/",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "U.S. Energy Information Administration",
+      "country": "US",
+      "proof": "https://www.eia.gov/tools/rssfeeds/",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    },
+    {
+      "office": "Eurostat",
+      "country": "EU",
+      "proof": "https://ec.europa.eu/eurostat/en/web/rss/",
+      "role": "institution",
+      "platform_id": null,
+      "reviewed": "2026-12-24",
+      "start": null,
+      "end": null
+    }
+  ]
+}

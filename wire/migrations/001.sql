@@ -1,0 +1,11 @@
+CREATE TABLE settings(kind TEXT, id TEXT, body TEXT NOT NULL, PRIMARY KEY(kind,id));
+CREATE TABLE stories(id TEXT PRIMARY KEY, sort_time TEXT, first_seen TEXT, fingerprint TEXT, search TEXT, state TEXT, body TEXT);
+CREATE INDEX recency ON stories(sort_time DESC,id DESC);
+CREATE INDEX arrival ON stories(first_seen DESC,id DESC);
+CREATE INDEX duplicates ON stories(fingerprint);
+CREATE TABLE observations(source TEXT, native TEXT, url TEXT, hash TEXT, event_id TEXT, last_seen TEXT, seen_at TEXT, body TEXT, PRIMARY KEY(source,native,hash));
+CREATE INDEX origins ON observations(source,url);
+CREATE INDEX evidence ON observations(event_id);
+CREATE TABLE changes(seq IDTYPE PRIMARY KEY, event_id TEXT, revision INTEGER, kind TEXT, created TEXT, reason TEXT, actor TEXT, body TEXT, UNIQUE(event_id,revision));
+CREATE TABLE deliveries(rule TEXT, event_id TEXT, revision INTEGER, channel TEXT, created TEXT, body TEXT, PRIMARY KEY(rule,event_id,revision,channel));
+CREATE TABLE renders(seq INTEGER, client TEXT, ms INTEGER, created TEXT, PRIMARY KEY(seq,client));

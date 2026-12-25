@@ -1,0 +1,11 @@
+data
+.venv
+dist
+portal-dist
+node_modules
+reports
+.git
+.env
+*.db*
+*.log
+**/__pycache__

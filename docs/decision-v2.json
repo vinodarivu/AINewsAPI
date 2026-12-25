@@ -1,0 +1,342 @@
+{
+  "title": "Permitted event fields",
+  "description": "Only licensed fields appear. Missing fields must not be inferred.",
+  "type": "object",
+  "properties": {
+    "amount": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "minor_units": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "source_value": {
+          "type": "string"
+        },
+        "source_unit": {
+          "type": "string"
+        },
+        "approximate": {
+          "type": "boolean"
+        }
+      }
+    },
+    "authority_level": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authorization": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "available_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "awardee": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "backfill": {
+      "type": "boolean"
+    },
+    "certainty": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claim_ids": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "correction_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "detail_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "document_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "editorial": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effective_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "exceptions": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "execution": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "first_seen_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "geography": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "index_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "institution": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instrument": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "is_demo": {
+      "const": true
+    },
+    "jurisdiction": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_absent_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "merged_into": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "next_evidence": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "obligation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "policy_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "precision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "previous_stage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "projects": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "rate": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "raw_time": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recorded_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "relationships": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "relevance": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema_version": {
+      "const": "2.0"
+    },
+    "scope": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sector": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_published_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_timezone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subject": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uncertainty_seconds": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "unknowns": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "validated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "minProperties": 1
+}

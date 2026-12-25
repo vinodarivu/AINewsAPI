@@ -1,0 +1,51 @@
+{
+  "mode": "Synthetic HTTP index and details, PIB parser, demo decisions, FULL SQLite, policy + customer SSE, React DOM double frame, five Edge contexts / one org",
+  "at": "2026-12-25T04:18:52.167Z",
+  "cpu": "Intel(R) Core(TM) 7 240H",
+  "n": 1000,
+  "elapsed": 99.96379070001421,
+  "uniqueRenders": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "errors": [],
+  "fetchMs": {
+    "p50": 10.044,
+    "p95": 17.821,
+    "p99": 24.338
+  },
+  "indexCheckMs": {
+    "p50": 11.824,
+    "p95": 18.601,
+    "p99": 30.417
+  },
+  "parseToCommitMs": {
+    "p50": 48.354,
+    "p95": 116.455,
+    "p99": 134.167
+  },
+  "dispatchMs": {
+    "p50": 205,
+    "p95": 529,
+    "p99": 652
+  },
+  "renderMs": {
+    "p50": 235,
+    "p95": 557,
+    "p99": 681
+  },
+  "includingInitialApproval": {
+    "bench_ack_count": 1000,
+    "bench_receipt_to_first_ack_ms": {
+      "p50": 243.85,
+      "p95": 609.51,
+      "p99": 732.12
+    },
+    "acknowledged": 1001,
+    "logical": 1001,
+    "pending": 0
+  }
+}

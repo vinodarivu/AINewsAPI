@@ -1,0 +1,268 @@
+{
+  "at": "2026-12-25T04:07:16.571Z",
+  "connectors": 22,
+  "publishers": 13,
+  "healthy_connectors": 11,
+  "healthy_publishers": 7,
+  "status_counts": {
+    "healthy": 11,
+    "empty": 1,
+    "failed": 6,
+    "blocked": 4
+  },
+  "sources": [
+    {
+      "id": "rbi",
+      "publisher": "RBI",
+      "status": "healthy",
+      "http": 200,
+      "checked": "2026-12-25T04:06:56.181Z",
+      "count": 10,
+      "interval": 120,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "sebi",
+      "publisher": "SEBI",
+      "status": "healthy",
+      "http": 304,
+      "checked": "2026-12-25T04:05:52.369Z",
+      "count": 30,
+      "interval": 180,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "pib",
+      "publisher": "PIB",
+      "status": "empty",
+      "http": 200,
+      "checked": "2026-12-25T04:07:12.760Z",
+      "count": 0,
+      "interval": 60,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "pib-ccea",
+      "publisher": "PIB",
+      "status": "healthy",
+      "http": 200,
+      "checked": "2026-12-25T04:05:52.153Z",
+      "count": 4,
+      "interval": 90,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "pib-cabinet",
+      "publisher": "PIB",
+      "status": "healthy",
+      "http": 200,
+      "checked": "2026-12-25T04:06:08.510Z",
+      "count": 3,
+      "interval": 90,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "fed",
+      "publisher": "FED",
+      "status": "healthy",
+      "http": 304,
+      "checked": "2026-12-25T04:05:50.354Z",
+      "count": 20,
+      "interval": 180,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "ecb",
+      "publisher": "ECB",
+      "status": "healthy",
+      "http": 200,
+      "checked": "2026-12-25T04:07:08.594Z",
+      "count": 15,
+      "interval": 300,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "rbi-notices",
+      "publisher": "RBI",
+      "status": "healthy",
+      "http": 200,
+      "checked": "2026-12-25T04:02:44.987Z",
+      "count": 10,
+      "interval": 600,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "rbi-speeches",
+      "publisher": "RBI",
+      "status": "healthy",
+      "http": 200,
+      "checked": "2026-12-25T04:02:47.161Z",
+      "count": 10,
+      "interval": 600,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "fed-speeches",
+      "publisher": "FED",
+      "status": "healthy",
+      "http": 304,
+      "checked": "2026-12-25T04:02:45.210Z",
+      "count": 15,
+      "interval": 600,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "boc",
+      "publisher": "BOC",
+      "status": "failed",
+      "http": null,
+      "checked": "2026-12-25T03:47:05.123Z",
+      "count": 10,
+      "interval": 600,
+      "skipped": 0,
+      "failures": 2
+    },
+    {
+      "id": "rba",
+      "publisher": "RBA",
+      "status": "blocked",
+      "http": 403,
+      "checked": "2026-12-24T19:24:13.795Z",
+      "count": 0,
+      "interval": 600,
+      "skipped": null,
+      "failures": 2
+    },
+    {
+      "id": "bls",
+      "publisher": "BLS",
+      "status": "blocked",
+      "http": 403,
+      "checked": "2026-12-24T19:34:19.833Z",
+      "count": 0,
+      "interval": 900,
+      "skipped": null,
+      "failures": 2
+    },
+    {
+      "id": "ukpm",
+      "publisher": "UKPM",
+      "status": "failed",
+      "http": null,
+      "checked": "2026-12-25T03:47:05.123Z",
+      "count": 20,
+      "interval": 300,
+      "skipped": 0,
+      "failures": 2
+    },
+    {
+      "id": "wh-actions",
+      "publisher": "WH",
+      "status": "failed",
+      "http": null,
+      "checked": "2026-12-25T03:47:05.125Z",
+      "count": 10,
+      "interval": 600,
+      "skipped": 0,
+      "failures": 2
+    },
+    {
+      "id": "wh-briefings",
+      "publisher": "WH",
+      "status": "healthy",
+      "http": 200,
+      "checked": "2026-12-25T04:02:44.446Z",
+      "count": 10,
+      "interval": 600,
+      "skipped": 0,
+      "failures": 0
+    },
+    {
+      "id": "eia",
+      "publisher": "EIA",
+      "status": "blocked",
+      "http": 403,
+      "checked": "2026-12-24T19:21:17.396Z",
+      "count": 0,
+      "interval": 900,
+      "skipped": null,
+      "failures": 1
+    },
+    {
+      "id": "eia-releases",
+      "publisher": "EIA",
+      "status": "blocked",
+      "http": 403,
+      "checked": "2026-12-24T19:21:19.359Z",
+      "count": 0,
+      "interval": 1800,
+      "skipped": null,
+      "failures": 1
+    },
+    {
+      "id": "eurostat",
+      "publisher": "ESTAT",
+      "status": "failed",
+      "http": null,
+      "checked": "2026-12-25T03:47:05.127Z",
+      "count": 11,
+      "interval": 900,
+      "skipped": 0,
+      "failures": 2
+    },
+    {
+      "id": "air-business",
+      "publisher": "AIR",
+      "status": "failed",
+      "http": null,
+      "checked": "2026-12-25T04:05:49.881Z",
+      "count": 10,
+      "interval": 180,
+      "skipped": 0,
+      "failures": 1
+    },
+    {
+      "id": "air-national",
+      "publisher": "AIR",
+      "status": "failed",
+      "http": null,
+      "checked": "2026-12-25T04:05:58.052Z",
+      "count": 5,
+      "interval": 180,
+      "skipped": 0,
+      "failures": 1
+    },
+    {
+      "id": "air-international",
+      "publisher": "AIR",
+      "status": "healthy",
+      "http": 200,
+      "checked": "2026-12-25T04:02:50.867Z",
+      "count": 1,
+      "interval": 600,
+      "skipped": 0,
+      "failures": 0
+    }
+  ],
+  "unconfirmed_calendar": [],
+  "window_records": 201,
+  "historical": 200,
+  "imprecise_or_revised": 0,
+  "nonnegative_detection_sample_sizes": {
+    "wh-briefings": 1
+  },
+  "unknown_publication": 20,
+  "missing_amount_review": 0,
+  "false_merges": null,
+  "live_customer_latency": null
+}

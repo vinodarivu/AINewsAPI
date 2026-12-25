@@ -1,0 +1,40 @@
+{
+  "mode": "Synthetic HTTP details, PIB parser, demo decisions, FULL SQLite, policy + customer SSE, React DOM double frame, five tabs / one org",
+  "at": "2026-12-24T20:50:23.229Z",
+  "cpu": "Intel(R) Core(TM) 7 240H",
+  "n": 1000,
+  "elapsed": 100.03748890000861,
+  "uniqueRenders": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "errors": [],
+  "fetchMs": {
+    "p50": 9.149,
+    "p95": 19.63,
+    "p99": 27.697
+  },
+  "parseToCommitMs": {
+    "p50": 15.794,
+    "p95": 209.093,
+    "p99": 436.822
+  },
+  "dispatchMs": {
+    "p50": 359,
+    "p95": 1622,
+    "p99": 2405
+  },
+  "renderMs": {
+    "p50": 387,
+    "p95": 1647,
+    "p99": 2427
+  },
+  "includingInitialApproval": {
+    "acknowledged": 1001,
+    "logical": 1001,
+    "pending": 0
+  }
+}

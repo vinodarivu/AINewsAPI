@@ -1,0 +1,4018 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pulsewire • synthetic decision sandbox",
+    "version": "2.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/sandbox": {
+      "post": {
+        "summary": "Sandbox",
+        "operationId": "sandbox_v2_sandbox_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Signup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/session": {
+      "post": {
+        "summary": "Session",
+        "operationId": "session_v2_session_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/me": {
+      "get": {
+        "summary": "Me",
+        "operationId": "me_v2_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/logout": {
+      "post": {
+        "summary": "Logout",
+        "operationId": "logout_v2_logout_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/sandbox/{step}": {
+      "post": {
+        "summary": "Step",
+        "operationId": "step_v2_sandbox__step__post",
+        "parameters": [
+          {
+            "name": "step",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Step"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/keys": {
+      "get": {
+        "summary": "Keys",
+        "operationId": "keys_v2_keys_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      },
+      "post": {
+        "summary": "Newkey",
+        "operationId": "newkey_v2_keys_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplicationKey"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/keys/{kid}": {
+      "delete": {
+        "summary": "Remove",
+        "operationId": "remove_v2_keys__kid__delete",
+        "parameters": [
+          {
+            "name": "kid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/keys/{kid}/rotate": {
+      "post": {
+        "summary": "Rotate",
+        "operationId": "rotate_v2_keys__kid__rotate_post",
+        "parameters": [
+          {
+            "name": "kid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/events": {
+      "get": {
+        "summary": "Events",
+        "operationId": "events_v2_events_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Region"
+            }
+          },
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "institution",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Institution"
+            }
+          },
+          {
+            "name": "sector",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Sector"
+            }
+          },
+          {
+            "name": "entity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Entity"
+            }
+          },
+          {
+            "name": "relevance",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Relevance"
+            }
+          },
+          {
+            "name": "geography",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Geography"
+            }
+          },
+          {
+            "name": "instrument",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Instrument"
+            }
+          },
+          {
+            "name": "decision_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Decision Type"
+            }
+          },
+          {
+            "name": "subject",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Subject"
+            }
+          },
+          {
+            "name": "stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Stage"
+            }
+          },
+          {
+            "name": "evidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Evidence"
+            }
+          },
+          {
+            "name": "authority_level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authority Level"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Language"
+            }
+          },
+          {
+            "name": "basis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Basis"
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Currency"
+            }
+          },
+          {
+            "name": "min_inclusive",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:\\d{1,24}(?:\\.\\d{1,8})?)?$",
+              "default": "",
+              "title": "Min Inclusive"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Since"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Until"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "clock",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "available",
+                "publisher",
+                "delivery"
+              ],
+              "type": "string",
+              "default": "available",
+              "title": "Clock"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Cursor"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Decision"
+                      }
+                    },
+                    "watermark": {
+                      "type": "string"
+                    },
+                    "cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "1 per nonempty success, 0 on authorized retry or 304"
+      }
+    },
+    "/v2/events/{eid}": {
+      "get": {
+        "summary": "Detail",
+        "operationId": "detail_v2_events__eid__get",
+        "parameters": [
+          {
+            "name": "eid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Eid"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Decision"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "1 per nonempty success, 0 on authorized retry or 304"
+      }
+    },
+    "/v2/events/{eid}/changes": {
+      "get": {
+        "summary": "Revisions",
+        "operationId": "revisions_v2_events__eid__changes_get",
+        "parameters": [
+          {
+            "name": "eid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Eid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/projects/{pid}/timeline": {
+      "get": {
+        "summary": "Timeline",
+        "operationId": "timeline_v2_projects__pid__timeline_get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/usage": {
+      "get": {
+        "summary": "Stats",
+        "operationId": "stats_v2_usage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/usage/ledger": {
+      "get": {
+        "summary": "Ledger",
+        "operationId": "ledger_v2_usage_ledger_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/deliveries": {
+      "get": {
+        "summary": "Deliveries",
+        "operationId": "deliveries_v2_deliveries_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/corrections": {
+      "get": {
+        "summary": "Corrections",
+        "operationId": "corrections_v2_corrections_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/deliveries/{did}": {
+      "get": {
+        "summary": "Get Delivery",
+        "operationId": "get_delivery_v2_deliveries__did__get",
+        "parameters": [
+          {
+            "name": "did",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Did"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/deliveries/{did}/retry": {
+      "post": {
+        "summary": "Retry",
+        "operationId": "retry_v2_deliveries__did__retry_post",
+        "parameters": [
+          {
+            "name": "did",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Did"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/deliveries/{did}/ack": {
+      "post": {
+        "summary": "Ack",
+        "operationId": "ack_v2_deliveries__did__ack_post",
+        "parameters": [
+          {
+            "name": "did",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Did"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/stream": {
+      "get": {
+        "summary": "Stream",
+        "operationId": "stream_v2_stream_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Region"
+            }
+          },
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "institution",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Institution"
+            }
+          },
+          {
+            "name": "sector",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Sector"
+            }
+          },
+          {
+            "name": "entity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Entity"
+            }
+          },
+          {
+            "name": "relevance",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Relevance"
+            }
+          },
+          {
+            "name": "geography",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Geography"
+            }
+          },
+          {
+            "name": "instrument",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Instrument"
+            }
+          },
+          {
+            "name": "decision_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Decision Type"
+            }
+          },
+          {
+            "name": "subject",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Subject"
+            }
+          },
+          {
+            "name": "stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Stage"
+            }
+          },
+          {
+            "name": "evidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Evidence"
+            }
+          },
+          {
+            "name": "authority_level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authority Level"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Language"
+            }
+          },
+          {
+            "name": "basis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Basis"
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Currency"
+            }
+          },
+          {
+            "name": "min_inclusive",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(?:\\d{1,24}(?:\\.\\d{1,8})?)?$",
+              "default": "",
+              "title": "Min Inclusive"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Since"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Until"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "clock",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "available",
+                "publisher",
+                "delivery"
+              ],
+              "type": "string",
+              "default": "available",
+              "title": "Clock"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Cursor"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "Last-Event-ID",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/members": {
+      "get": {
+        "summary": "Members",
+        "operationId": "members_v2_members_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      },
+      "post": {
+        "summary": "Member",
+        "operationId": "member_v2_members_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Member"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/members/{i}/access": {
+      "post": {
+        "summary": "Invite",
+        "operationId": "invite_v2_members__i__access_post",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "I"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/members/{i}": {
+      "delete": {
+        "summary": "Delete Member",
+        "operationId": "delete_member_v2_members__i__delete",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "I"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/coverage": {
+      "get": {
+        "summary": "Status",
+        "operationId": "status_v2_coverage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/calendar": {
+      "get": {
+        "summary": "Calendar",
+        "operationId": "calendar_v2_calendar_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/applications": {
+      "get": {
+        "summary": "Apps",
+        "operationId": "apps_v2_applications_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      },
+      "post": {
+        "summary": "Newapp",
+        "operationId": "newapp_v2_applications_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_newapp_v2_applications_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/applications/{i}": {
+      "delete": {
+        "summary": "Deleteapp",
+        "operationId": "deleteapp_v2_applications__i__delete",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "I"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/subscriptions": {
+      "get": {
+        "summary": "Subs",
+        "operationId": "subs_v2_subscriptions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      },
+      "post": {
+        "summary": "Subscribe",
+        "operationId": "subscribe_v2_subscriptions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/subscriptions/preview": {
+      "post": {
+        "summary": "Preview",
+        "operationId": "preview_v2_subscriptions_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/subscriptions/{rid}": {
+      "put": {
+        "summary": "Save",
+        "operationId": "save_v2_subscriptions__rid__put",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rule"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      },
+      "delete": {
+        "summary": "Drop",
+        "operationId": "drop_v2_subscriptions__rid__delete",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/events/{eid}/explain": {
+      "get": {
+        "summary": "Explain",
+        "operationId": "explain_v2_events__eid__explain_get",
+        "parameters": [
+          {
+            "name": "eid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Eid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/webhooks/failures": {
+      "get": {
+        "summary": "Failures",
+        "operationId": "failures_v2_webhooks_failures_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/webhooks/{hid}/retry/{did}": {
+      "post": {
+        "summary": "Retry Hook",
+        "operationId": "retry_hook_v2_webhooks__hid__retry__did__post",
+        "parameters": [
+          {
+            "name": "hid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Hid"
+            }
+          },
+          {
+            "name": "did",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Did"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/webhooks": {
+      "get": {
+        "summary": "Hooks",
+        "operationId": "hooks_v2_webhooks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      },
+      "post": {
+        "summary": "Add",
+        "operationId": "add_v2_webhooks_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Hook"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/webhooks/{hid}": {
+      "put": {
+        "summary": "Update",
+        "operationId": "update_v2_webhooks__hid__put",
+        "parameters": [
+          {
+            "name": "hid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Hid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Hook"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      },
+      "delete": {
+        "summary": "Delete",
+        "operationId": "delete_v2_webhooks__hid__delete",
+        "parameters": [
+          {
+            "name": "hid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Hid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/webhooks/{hid}/rotate": {
+      "post": {
+        "summary": "Rotate",
+        "operationId": "rotate_v2_webhooks__hid__rotate_post",
+        "parameters": [
+          {
+            "name": "hid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Hid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/webhooks/{hid}/test": {
+      "post": {
+        "summary": "Test",
+        "operationId": "test_v2_webhooks__hid__test_post",
+        "parameters": [
+          {
+            "name": "hid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Hid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/plans": {
+      "get": {
+        "summary": "Plans",
+        "operationId": "plans_v2_plans_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/billing/simulate": {
+      "post": {
+        "summary": "Checkout",
+        "operationId": "checkout_v2_billing_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Checkout"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/billing/callback": {
+      "post": {
+        "summary": "Verify Callback",
+        "operationId": "verify_callback_v2_billing_callback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_verify_callback_v2_billing_callback_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/invoice": {
+      "get": {
+        "summary": "Details",
+        "operationId": "details_v2_invoice_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    },
+    "/v2/feedback": {
+      "post": {
+        "summary": "Feedback",
+        "operationId": "feedback_v2_feedback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Feedback"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Scope or plan restricted"
+          },
+          "409": {
+            "description": "Changed input or rights"
+          },
+          "410": {
+            "description": "Resync snapshot"
+          },
+          "429": {
+            "description": "Rate or billing quota reached"
+          }
+        },
+        "security": [
+          {
+            "testKey": []
+          },
+          {
+            "portal": []
+          }
+        ],
+        "x-rest-units": "0"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Amount": {
+        "properties": {
+          "basis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Basis"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "min_inclusive": {
+            "type": "string",
+            "pattern": "^\\d{1,24}(\\.\\d{1,8})?$",
+            "title": "Min Inclusive",
+            "default": "0"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Amount"
+      },
+      "ApplicationKey": {
+        "properties": {
+          "app": {
+            "type": "string",
+            "title": "App",
+            "default": "default"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "reader",
+              "developer",
+              "finance"
+            ],
+            "title": "Role",
+            "default": "developer"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Scopes",
+            "default": [
+              "event.read",
+              "push",
+              "usage",
+              "rules"
+            ]
+          }
+        },
+        "type": "object",
+        "title": "ApplicationKey"
+      },
+      "Body_newapp_v2_applications_post": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "Body_newapp_v2_applications_post"
+      },
+      "Body_verify_callback_v2_billing_callback_post": {
+        "properties": {
+          "signed": {
+            "type": "string",
+            "title": "Signed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "signed"
+        ],
+        "title": "Body_verify_callback_v2_billing_callback_post"
+      },
+      "Checkout": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "change",
+              "renew",
+              "failure",
+              "cancel",
+              "refund",
+              "dispute"
+            ],
+            "title": "Op"
+          },
+          "plan": {
+            "type": "string",
+            "title": "Plan",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "op"
+        ],
+        "title": "Checkout"
+      },
+      "Feedback": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "useful",
+              "false_positive",
+              "downgrade",
+              "integration_failure",
+              "dispute",
+              "activation"
+            ],
+            "title": "Category"
+          },
+          "receipt": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Receipt",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "category"
+        ],
+        "title": "Feedback"
+      },
+      "Filters": {
+        "properties": {
+          "jurisdiction": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Jurisdiction",
+            "default": []
+          },
+          "subject": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Subject",
+            "default": []
+          },
+          "stage": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Stage",
+            "default": []
+          },
+          "institution": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Institution",
+            "default": []
+          },
+          "authority_level": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Authority Level",
+            "default": []
+          },
+          "sector": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sector",
+            "default": []
+          },
+          "entity": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Entity",
+            "default": []
+          },
+          "relevance": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "sector_only",
+                "direct"
+              ]
+            },
+            "type": "array",
+            "title": "Relevance",
+            "default": []
+          },
+          "geography": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Geography",
+            "default": []
+          },
+          "instrument": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Instrument",
+            "default": []
+          },
+          "decision_type": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decision Type",
+            "default": []
+          },
+          "language": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Language",
+            "default": []
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Amount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Filters"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Hook": {
+        "properties": {
+          "paused": {
+            "type": "boolean",
+            "title": "Paused",
+            "default": false
+          },
+          "fail": {
+            "type": "boolean",
+            "title": "Fail",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "Hook"
+      },
+      "Member": {
+        "properties": {
+          "alias": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Alias"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "developer",
+              "reader",
+              "finance"
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alias",
+          "role"
+        ],
+        "title": "Member"
+      },
+      "Rule": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/Filters"
+          },
+          "delivery": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "sse",
+                "webhook"
+              ]
+            },
+            "type": "array",
+            "title": "Delivery",
+            "default": [
+              "sse"
+            ]
+          },
+          "include_backfill": {
+            "type": "boolean",
+            "title": "Include Backfill",
+            "default": false
+          },
+          "include_corrections": {
+            "type": "boolean",
+            "const": true,
+            "title": "Include Corrections",
+            "default": true
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "hi"
+            ],
+            "title": "Language",
+            "default": "en"
+          },
+          "paused": {
+            "type": "boolean",
+            "title": "Paused",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "filter"
+        ],
+        "title": "Rule"
+      },
+      "Signup": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "default": "Solo studio"
+          },
+          "desk": {
+            "type": "string",
+            "enum": [
+              "rail",
+              "rates",
+              "rules"
+            ],
+            "title": "Desk",
+            "default": "rail"
+          }
+        },
+        "type": "object",
+        "title": "Signup"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Decision": {
+        "title": "Permitted event fields",
+        "description": "Only licensed fields appear. Missing fields must not be inferred.",
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "basis": {
+                "type": "string"
+              },
+              "minor_units": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "source_value": {
+                "type": "string"
+              },
+              "source_unit": {
+                "type": "string"
+              },
+              "approximate": {
+                "type": "boolean"
+              }
+            }
+          },
+          "authority_level": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "authorization": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "available_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "awardee": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "backfill": {
+            "type": "boolean"
+          },
+          "certainty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "claim_ids": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "correction_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decision_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detail_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "document_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "editorial": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effective_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "exceptions": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "execution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "first_seen_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "geography": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "index_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "institution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instrument": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_demo": {
+            "const": true
+          },
+          "jurisdiction": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_absent_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "merged_into": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_evidence": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "obligation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "policy_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "precision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "previous_stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "projects": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "rate": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "raw_time": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recorded_from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "relationships": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "relevance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "schema_version": {
+            "const": "2.0"
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sector": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_timezone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uncertainty_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "unknowns": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "valid_from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "validated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      }
+    },
+    "securitySchemes": {
+      "testKey": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "portal": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "pulse"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "Synthetic replay, 10 events/s, five Edge pages, 50-row DOM clients, double animation frame",
+  "at": "2026-12-24T20:40:06.811Z",
+  "cpu": "Intel(R) Core(TM) 7 240H",
+  "platform": "win32",
+  "ramGB": 16,
+  "elapsed": 99.90810460000648,
+  "received": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "unique": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "receiptToDispatchMS": {
+    "p50": 78,
+    "p95": 136,
+    "p99": 145
+  },
+  "receiptToRenderMS": {
+    "p50": 89,
+    "p95": 148,
+    "p99": 159
+  }
+}

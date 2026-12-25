@@ -1,0 +1,4 @@
+ALTER TABLE records ENABLE ROW LEVEL SECURITY;
+ALTER TABLE records FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_access ON records;
+CREATE POLICY tenant_access ON records USING (org=current_setting('pulse.org',true)) WITH CHECK (org=current_setting('pulse.org',true));
